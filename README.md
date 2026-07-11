@@ -71,7 +71,7 @@ This isn't a CRUD tutorial — it's built to show depth across the stack a finte
 | **Testing** | JUnit 5 · Mockito · AssertJ · Testcontainers (real MySQL + Redis) |
 | **Build tooling** | Maven (wrapper) · Docker (multi-stage) · Vite · npm · oxlint |
 | **Frontend** | React 19 · TypeScript · Vite · Axios · vanilla CSS |
-| **CI/CD & hosting** | GitHub Actions · Render (backend) · Aiven (MySQL) · Upstash (Redis) · Vercel (frontend) |
+| **CI/CD & hosting** | GitHub Actions · Render (backend) · TiDB Cloud (MySQL-compatible) · Upstash (Redis) · Vercel (frontend) |
 
 ---
 
@@ -143,7 +143,7 @@ flowchart LR
 
     Browser([Browser]) -->|HTTPS| Vercel[Vercel<br/>React static build]
     Vercel -->|VITE_API_BASE_URL| Render[Render<br/>Spring Boot · Docker]
-    Render -->|JDBC + TLS| Aiven[(Aiven<br/>MySQL 8)]
+    Render -->|JDBC + TLS| TiDB[(TiDB Cloud<br/>MySQL 8-compatible)]
     Render -->|Lettuce + TLS| Upstash[(Upstash<br/>Redis)]
 ```
 
@@ -151,7 +151,7 @@ flowchart LR
 |---|---|---|
 | Frontend hosting | **Vercel** | Vite static build; `VITE_API_BASE_URL` points at the backend |
 | Backend hosting | **Render** | Runs `backend/Dockerfile`; honours the injected `PORT`; free instance sleeps when idle |
-| Relational DB | **Aiven for MySQL 8** | Flyway applies all migrations on first boot |
+| Relational DB | **TiDB Cloud Serverless** (MySQL 8-compatible) | Flyway applies all migrations on first boot |
 | Cache / Redis | **Upstash Redis** | JWT blacklist, rate limiter, MFA challenges (TLS) |
 | CI | **GitHub Actions** | Builds + runs unit **and** Testcontainers tests against real MySQL/Redis on every push/PR |
 | Containerisation | **Docker** | Multi-stage build (Maven → JRE), runs as non-root |

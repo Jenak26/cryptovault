@@ -5,7 +5,7 @@ This deploys CryptoVault as a live demo on a **genuinely free** stack:
 | Piece | Host | Free tier |
 |---|---|---|
 | Backend (Spring Boot, Docker) | **Render** Web Service | Free (sleeps after ~15 min idle; ~50 s cold start) |
-| MySQL 8 | **Aiven** for MySQL | Free plan, no credit card |
+| MySQL 8-compatible | **TiDB Cloud Serverless** | Free **forever** (5 GB), no credit card |
 | Redis | **Upstash** Redis | Free serverless tier |
 | Frontend (React/Vite) | **Vercel** | Free Hobby |
 
@@ -15,11 +15,21 @@ The app is already deploy-ready (`backend/Dockerfile`, host-injected `PORT`, env
 
 ---
 
-## 1. Database — Aiven for MySQL (free)
+## 1. Database — TiDB Cloud Serverless (free forever)
 
-1. Sign up at [aiven.io](https://aiven.io) → **Create service → MySQL → Free plan**.
-2. When it's running, open the service overview and note the connection params (host, port, user, password, database name — Aiven uses `defaultdb`). Aiven requires SSL.
-3. Keep this tab open; you'll paste these into Render in step 3.
+> This originally used **Aiven for MySQL**, but Aiven's MySQL is only a **30-day trial** —
+> when it lapses, Aiven deletes the service and its DNS host, and the backend then
+> crash-loops on boot with `UnknownHostException` / "Communications link failure" → Render
+> "Exited with status 1". **TiDB Cloud Serverless** is MySQL-8 wire-compatible, **free forever**
+> (5 GB, no card), and auto-resumes from idle instead of being deleted.
+
+1. Sign up at [tidbcloud.com](https://tidbcloud.com) → **Create Cluster → Serverless** (free tier).
+2. Open the cluster's **Connect** dialog (**Connect With → General**) and note the params:
+   **host** (`gateway01.<region>.prod.aws.tidbcloud.com`), **port** (`4000`),
+   **user** (`<prefix>.root`), and generate/copy the **password**. TiDB requires TLS.
+3. Open the **SQL Editor** and run `CREATE DATABASE cryptovault;` — Flyway migrates into an
+   existing schema, it does not create the database itself.
+4. Keep these handy; you'll paste them into Render in step 3.
 
 ## 2. Redis — Upstash (free)
 
@@ -34,9 +44,9 @@ The app is already deploy-ready (`backend/Dockerfile`, host-injected `PORT`, env
 
    | Variable | Value |
    |---|---|
-   | `SPRING_DATASOURCE_URL` | `jdbc:mysql://<AIVEN_HOST>:<AIVEN_PORT>/defaultdb?sslMode=REQUIRED&serverTimezone=UTC` |
-   | `SPRING_DATASOURCE_USERNAME` | Aiven user (e.g. `avnadmin`) |
-   | `SPRING_DATASOURCE_PASSWORD` | Aiven password |
+   | `SPRING_DATASOURCE_URL` | `jdbc:mysql://<TIDB_HOST>:4000/cryptovault?sslMode=VERIFY_IDENTITY&serverTimezone=UTC` |
+   | `SPRING_DATASOURCE_USERNAME` | TiDB user (e.g. `3pTAoNNegb47Uc8.root`) |
+   | `SPRING_DATASOURCE_PASSWORD` | TiDB password |
    | `SPRING_DATA_REDIS_HOST` | Upstash endpoint host |
    | `SPRING_DATA_REDIS_PORT` | Upstash port |
    | `SPRING_DATA_REDIS_PASSWORD` | Upstash password |
@@ -73,7 +83,7 @@ Render → backend → Environment → set `CRYPTOVAULT_CORS_ALLOWED_ORIGINS` to
 4. Log out → confirm the old token is rejected.
 
 ### Optional: a demo admin account
-Registration defaults to `USER`. To exercise the Admin views, promote a user in the Aiven MySQL console:
+Registration defaults to `USER`. To exercise the Admin views, promote a user in the TiDB SQL Editor:
 
 ```sql
 UPDATE users SET role_id = (SELECT id FROM roles WHERE name = 'ADMIN')
