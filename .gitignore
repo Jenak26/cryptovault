@@ -1,5 +1,4 @@
 # --- Personal / local (not for the shared repo) ---
-.claude/
 thingsToknow.pdf
 phase-reports/
 
@@ -38,3 +37,8 @@ backend/verify-run.log
 Thumbs.db
 desktop.ini
 *~
+
+# AI assistant files (kept local)
+.claude/
+CLAUDE.md
+AGENTS.md
