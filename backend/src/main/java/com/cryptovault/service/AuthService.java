@@ -113,7 +113,7 @@ public class AuthService {
                 throw new InvalidCredentialsException();
             }
 
-            // Password is correct — the brute-force window can reset regardless of the MFA step.
+            // Password is correct: the brute-force window can reset regardless of the MFA step.
             rateLimiter.clearFailures(request.email(), ipAddress);
 
             if (user.isMfaEnabled()) {

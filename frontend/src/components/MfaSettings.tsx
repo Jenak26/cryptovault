@@ -153,7 +153,7 @@ const MfaSettings: React.FC = () => {
       {stage === 'codes' && (
         <div style={{ marginTop: '16px' }}>
           <div className="alert alert-error" style={{ marginBottom: '16px' }}>
-            Save these recovery codes now — each works once, and they won't be shown again. Use one
+            Save these recovery codes now. Each works once, and they won't be shown again. Use one
             in place of your authenticator code if you lose access to your device.
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontFamily: 'monospace', padding: '16px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>

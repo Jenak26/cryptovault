@@ -15,12 +15,12 @@ stores the `algorithm_used` and `key_version` it was written with**. Encryption 
 strategy; decryption looks up the strategy named on the record.
 
 ## Consequences
-- The active cipher is a one-line config change — new writes use it, old rows still decrypt.
+- The active cipher is a one-line config change, new writes use it, old rows still decrypt.
 - Adding a third algorithm is a new class + a map entry; no changes to call sites.
 - A background re-encryption job can migrate old records onto the active algorithm/key on demand.
 - Slight storage overhead: an algorithm tag + key version per record (worth it for agility).
 
 ## Alternatives considered
-- **Single hard-coded cipher** — rejected: no migration path, no agility.
-- **Algorithm inferred globally from config** — rejected: would make already-stored records
+- **Single hard-coded cipher**: rejected: no migration path, no agility.
+- **Algorithm inferred globally from config**: rejected: would make already-stored records
   undecryptable the moment the config changes. The per-record tag is what makes switching safe.

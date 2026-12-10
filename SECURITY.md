@@ -1,7 +1,7 @@
 # Security Model
 
 This document describes CryptoVault's security design, the reasoning behind each cryptographic
-choice, and — just as importantly — an honest list of the simplifications that separate this
+choice, and, just as importantly, an honest list of the simplifications that separate this
 project from a production system at a bank.
 
 > **One-line scope statement:** CryptoVault is a from-scratch implementation of the patterns a
@@ -19,7 +19,7 @@ project from a production system at a bank.
      Master KEK  (256-bit Key-Encrypting Key, derived deterministically, never stored)
             │
             ▼  AES-256-GCM wrap
-   Data Keys (DEKs)  — one per version, stored only in wrapped form in crypto_keys.encrypted_key
+   Data Keys (DEKs): one per version, stored only in wrapped form in crypto_keys.encrypted_key
             │
             ▼  active DEK encrypts
       Vault records  (each row records the algorithm + key version it was written with)
@@ -34,7 +34,7 @@ never written to the database or logs.
 
 | Decision | Choice | Why |
 |---|---|---|
-| KEK derivation | **HKDF-SHA256** with a fixed salt + info label | The master secret is high-entropy, so a proper KDF (extract-then-expand) with domain separation is the right tool. A raw `SHA-256(secret)` — which this project originally used — has **no salt and no domain separation** and is not a KDF. **If the master secret were a human password**, this would instead need a slow, memory-hard KDF such as **Argon2id / scrypt / PBKDF2**. |
+| KEK derivation | **HKDF-SHA256** with a fixed salt + info label | The master secret is high-entropy, so a proper KDF (extract-then-expand) with domain separation is the right tool. A raw `SHA-256(secret)`, which this project originally used, has **no salt and no domain separation** and is not a KDF. **If the master secret were a human password**, this would instead need a slow, memory-hard KDF such as **Argon2id / scrypt / PBKDF2**. |
 | Key wrapping | AES-256-GCM | Authenticated encryption (AEAD): tampering with a wrapped key is detected on unwrap. |
 | Data encryption | Pluggable: **AES-256-GCM** or **ChaCha20-Poly1305** | Both are AEAD. Crypto-agility lets the active cipher change via config without code changes or breaking existing records. |
 | Nonce / IV | Fresh 12-byte random value **per encryption** | GCM/Poly1305 security collapses on nonce reuse under the same key. Each record carries its own nonce prepended to the ciphertext. |
@@ -58,7 +58,7 @@ never written to the database or logs.
   valid code is submitted to `/api/auth/mfa/verify`. Both steps fail with the same generic 401.
 - **MFA recovery codes.** Enabling MFA issues ten one-time backup codes (shown once). Only their
   SHA-256 hashes are stored; redeeming one at login marks it used. They can be regenerated (which
-  invalidates the old set) and are cleared when MFA is disabled — so a lost authenticator no longer
+  invalidates the old set) and are cleared when MFA is disabled, so a lost authenticator no longer
   means a locked-out account.
 
 ---
@@ -89,7 +89,7 @@ never written to the database or logs.
 | Threat | Vector | Mitigation in CryptoVault |
 |---|---|---|
 | **Spoofing** | Stolen / forged token | HMAC-signed JWTs; signature + expiry verified every request; `jti` blacklist on logout. |
-| **Tampering** | Altered ciphertext or wrapped key | AEAD (GCM / Poly1305) — any modification fails the auth tag on decrypt. |
+| **Tampering** | Altered ciphertext or wrapped key | AEAD (GCM / Poly1305), any modification fails the auth tag on decrypt. |
 | **Repudiation** | "I didn't do that" | Append-only audit log of all security events with IP + timestamp. |
 | **Information disclosure** | DB exfiltration | Data encrypted at rest under versioned DEKs; DEKs stored only wrapped; KEK never persisted; passwords BCrypt-hashed; secrets/keys never logged. |
 | **Information disclosure** | User enumeration | Generic 401 on login; same response for unknown email and bad password. |
@@ -100,7 +100,7 @@ never written to the database or logs.
 
 ## 8. Simplifications vs. a production system (read this before judging the crypto)
 
-These are deliberate, known gaps — naming them is the point:
+These are deliberate, known gaps, naming them is the point:
 
 1. **No HSM / KMS.** The master secret lives in an environment variable and the KEK is derived in
    the app process. Production would store the KEK in an **HSM** or a managed **KMS**
@@ -123,4 +123,4 @@ These are deliberate, known gaps — naming them is the point:
 ## 9. Reporting
 
 This is a portfolio / learning project. If you spot a security issue, please open a GitHub issue
-describing it — there is no production deployment handling real user data.
+describing it, there is no production deployment handling real user data.

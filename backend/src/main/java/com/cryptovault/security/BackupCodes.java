@@ -8,7 +8,7 @@ import java.util.HexFormat;
 /**
  * Generation and hashing of one-time MFA recovery codes.
  *
- * <p>Codes are high-entropy random strings (so a fast hash is appropriate — unlike passwords, they
+ * <p>Codes are high-entropy random strings (so a fast hash is appropriate, unlike passwords, they
  * don't need a slow KDF). Only the SHA-256 hash is stored; comparison normalises case and dashes so
  * the user can type the code however it's displayed.
  */

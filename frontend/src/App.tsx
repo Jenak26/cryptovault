@@ -112,7 +112,7 @@ function App() {
         <div className="app-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>
             <span style={{ color: 'var(--color-text-secondary)', fontWeight: 600 }}>CryptoVault</span>
-            {' '}— a portfolio project on applied cryptography &amp; security engineering.
+            , a portfolio project on applied cryptography &amp; security engineering.
           </span>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.04em' }}>
             Java 21 · Spring Boot · MySQL · Redis · React

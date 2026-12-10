@@ -16,12 +16,12 @@ re-derives deterministically on every startup without ever being stored.
 
 ## Consequences
 - Proper extract-then-expand derivation with domain separation; the derived key is bound to its role.
-- KEK is never persisted — it's recomputed in memory from the master secret on boot.
+- KEK is never persisted: it's recomputed in memory from the master secret on boot.
 - The `info` label is versioned, leaving room to rotate the derivation scheme later.
 
 ## Alternatives considered
-- **Raw `SHA-256(secret)`** — rejected: not a KDF (no salt, no domain separation).
-- **Argon2id / PBKDF2** — the right tool **if** the master secret were a human password (low entropy,
+- **Raw `SHA-256(secret)`**: rejected: not a KDF (no salt, no domain separation).
+- **Argon2id / PBKDF2**: the right tool **if** the master secret were a human password (low entropy,
   needs a slow memory-hard KDF). Here the secret is high-entropy, so HKDF is the correct, faster fit.
-- **Random salt stored alongside** — unnecessary: a fixed salt is acceptable for deterministic
+- **Random salt stored alongside**: unnecessary: a fixed salt is acceptable for deterministic
   derivation from a high-entropy secret, and storing a salt adds state without security benefit here.

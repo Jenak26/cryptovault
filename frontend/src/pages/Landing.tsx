@@ -8,17 +8,17 @@ const pillars = [
   {
     glyph: '⇄',
     title: 'Crypto-Agility',
-    body: 'Swap the active cipher between AES-256-GCM and ChaCha20-Poly1305 from one config switch — no code changes, and old records keep decrypting under whatever algorithm wrote them.',
+    body: 'Swap the active cipher between AES-256-GCM and ChaCha20-Poly1305 from one config switch, no code changes, and old records keep decrypting under whatever algorithm wrote them.',
   },
   {
     glyph: '🔑',
     title: 'Envelope Encryption',
-    body: 'Data keys are wrapped under a master KEK derived with HKDF-SHA256. Only wrapped key material ever touches the database — raw keys are never stored in plaintext.',
+    body: 'Data keys are wrapped under a master KEK derived with HKDF-SHA256. Only wrapped key material ever touches the database, raw keys are never stored in plaintext.',
   },
   {
     glyph: '↻',
     title: 'Versioned Key Rotation',
-    body: 'Rotate the active data key on demand and migrate legacy records in the background. Retired keys are kept — never deleted — so historical data still decrypts.',
+    body: 'Rotate the active data key on demand and migrate legacy records in the background. Retired keys are kept, never deleted, so historical data still decrypts.',
   },
   {
     glyph: '🔒',
@@ -28,12 +28,12 @@ const pillars = [
   {
     glyph: '◉',
     title: 'Tamper-Evident Audit',
-    body: 'Every login, read, write, and key rotation is recorded with a proxy-aware IP — a queryable trail, with brute-force lockout backed by Redis.',
+    body: 'Every login, read, write, and key rotation is recorded with a proxy-aware IP, a queryable trail, with brute-force lockout backed by Redis.',
   },
   {
     glyph: '⊘',
     title: 'Hard Logout',
-    body: 'Stateless JWTs with real revocation: logout blacklists the token in Redis, so "logged out" means rejected on the very next request — not merely forgotten.',
+    body: 'Stateless JWTs with real revocation: logout blacklists the token in Redis, so "logged out" means rejected on the very next request, not merely forgotten.',
   },
 ];
 
@@ -66,7 +66,7 @@ const Landing: React.FC<LandingProps> = ({ onNavigate }) => {
 
         <p className="reveal" style={{ animationDelay: '0.12s', fontSize: '19px', lineHeight: 1.6, color: 'var(--color-text-secondary)', maxWidth: '660px', marginBottom: '36px' }}>
           CryptoVault is a <strong style={{ color: 'var(--color-text-primary)' }}>crypto-agile secrets engine</strong> that
-          protects sensitive data at rest — envelope encryption, versioned key rotation, multi-factor
+          protects sensitive data at rest with envelope encryption, versioned key rotation, multi-factor
           authentication, and tamper-evident auditing, all behind a hardened security gateway.
         </p>
 
@@ -96,15 +96,15 @@ const Landing: React.FC<LandingProps> = ({ onNavigate }) => {
           </div>
           <p style={{ fontSize: '17.5px', lineHeight: 1.7, color: 'var(--color-text-primary)', marginBottom: '18px' }}>
             Most apps lean on a managed KMS/HSM and never see how secrets are actually protected.
-            CryptoVault implements those patterns <strong>from scratch</strong> — the key hierarchy,
-            the AEAD ciphers, the rotation flow, the second factor — so the mechanics are explicit
+            CryptoVault implements those patterns <strong>from scratch</strong> (the key hierarchy,
+            the AEAD ciphers, the rotation flow, the second factor), so the mechanics are explicit
             instead of hidden behind a cloud API.
           </p>
           <p style={{ fontSize: '15.5px', lineHeight: 1.7, color: 'var(--color-text-secondary)', margin: 0 }}>
             It's a portfolio demonstration of <strong style={{ color: 'var(--color-text-primary)' }}>applied
             cryptography and security engineering</strong>: correct key derivation (HKDF, not a raw
             hash), authenticated encryption with per-call nonces, real token revocation, RBAC, rate
-            limiting, and a full audit trail — built deliberately, tested end-to-end, and documented
+            limiting, and a full audit trail, built deliberately, tested end-to-end, and documented
             with its own threat model and design-decision records.
           </p>
 
@@ -148,7 +148,7 @@ const Landing: React.FC<LandingProps> = ({ onNavigate }) => {
         <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', marginBottom: '16px' }}>See it work, end to end.</h2>
         <p style={{ color: 'var(--color-text-secondary)', fontSize: '16px', lineHeight: 1.6, marginBottom: '28px' }}>
           Register, store an encrypted secret, decrypt it back, then turn on two-factor auth with
-          recovery codes — all running live.
+          recovery codes, all running live.
         </p>
         <button className="btn btn-primary" style={{ padding: '14px 32px', fontSize: '16px' }} onClick={() => onNavigate('register')}>
           Start now →

@@ -2,8 +2,8 @@
 thingsToknow.pdf
 phase-reports/
 
-# Personal planning & learning material — kept local, NOT for public/interviewers.
-# (docs/adr/ stays tracked — those are intentionally public.)
+# Personal planning & learning material: kept local, NOT for public/interviewers.
+# (docs/adr/ stays tracked: those are intentionally public.)
 docs/PLAN.md
 docs/PLAN.tex
 docs/plan_original.txt

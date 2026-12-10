@@ -103,7 +103,7 @@ public class TotpService {
         return java.net.URLEncoder.encode(s, StandardCharsets.UTF_8);
     }
 
-    /** Minimal RFC 4648 Base32 (no padding) — what authenticator apps expect for the secret. */
+    /** Minimal RFC 4648 Base32 (no padding), what authenticator apps expect for the secret. */
     static final class Base32 {
         private static final String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 

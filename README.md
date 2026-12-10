@@ -3,7 +3,7 @@
 # 🔐 CryptoVault
 ### Enterprise Cryptographic Vault
 
-A **crypto-agile** secrets-storage engine — envelope encryption, key rotation, TOTP MFA, and full audit logging, implemented from scratch.
+A **crypto-agile** secrets-storage engine, envelope encryption, key rotation, TOTP MFA, and full audit logging, implemented from scratch.
 
 <br/>
 
@@ -22,11 +22,11 @@ A **crypto-agile** secrets-storage engine — envelope encryption, key rotation,
 
 </div>
 
-> _The live demo runs on free tiers — the first request after idle can take ~50 s to wake the backend._
+> _The live demo runs on free tiers, the first request after idle can take ~50 s to wake the backend._
 
 ---
 
-CryptoVault is a secure, **crypto-agile** secrets-storage engine. It solves the classic problem of protecting sensitive data **at rest** by implementing — from scratch — the patterns a managed KMS/HSM provides: pluggable cryptography, **envelope encryption** (Key-Encrypting-Keys wrapping Data-Keys), HKDF-derived key material, automated **key rotation**, multi-factor authentication, and full **compliance auditing** — all behind a hardened Spring Security gateway and a dark-mode React frontend.
+CryptoVault is a secure, **crypto-agile** secrets-storage engine. It solves the classic problem of protecting sensitive data **at rest** by implementing, from scratch, the patterns a managed KMS/HSM provides: pluggable cryptography, **envelope encryption** (Key-Encrypting-Keys wrapping Data-Keys), HKDF-derived key material, automated **key rotation**, multi-factor authentication, and full **compliance auditing**, all behind a hardened Spring Security gateway and a dark-mode React frontend.
 
 > **🎯 Scope honesty.** This is a *learning-grade* implementation of production patterns, not a drop-in replacement for a real KMS/HSM. The point is to make the mechanics explicit instead of hiding them behind a cloud API. See [`SECURITY.md`](SECURITY.md) for the full threat model and an honest list of simplifications.
 
@@ -34,27 +34,27 @@ CryptoVault is a secure, **crypto-agile** secrets-storage engine. It solves the 
 
 ## 💡 What this project demonstrates
 
-This isn't a CRUD tutorial — it's built to show depth across the stack a fintech/bank backend role cares about:
+This isn't a CRUD tutorial, it's built to show depth across the stack a fintech/bank backend role cares about:
 
-- **Applied cryptography done correctly** — envelope encryption, AEAD ciphers with per-call random nonces, **HKDF** (not a raw hash) for key derivation, and tamper detection. The reasoning behind each choice is written down as [ADRs](docs/adr/README.md).
-- **Security engineering** — stateless JWT with **real** server-side revocation, RBAC, brute-force rate limiting, generic auth errors (no user enumeration), and a hand-rolled **RFC 6238 TOTP** second factor with one-time recovery codes.
-- **Production data discipline** — schema owned by **Flyway** migrations (never `ddl-auto=update`), `ddl-auto=validate` to catch drift, versioned keys, and soft-deletes for audit integrity.
-- **Testing maturity** — 60+ JUnit 5 / Mockito unit tests **plus Testcontainers integration tests** that boot real MySQL + Redis, all gated by CI on every push.
-- **Full-stack + DevOps delivery** — a typed React SPA, a multi-stage Docker build, GitHub Actions CI, and a **live deployment** across four managed services.
+- **Applied cryptography done correctly**: envelope encryption, AEAD ciphers with per-call random nonces, **HKDF** (not a raw hash) for key derivation, and tamper detection. The reasoning behind each choice is written down as [ADRs](docs/adr/README.md).
+- **Security engineering**: stateless JWT with **real** server-side revocation, RBAC, brute-force rate limiting, generic auth errors (no user enumeration), and a hand-rolled **RFC 6238 TOTP** second factor with one-time recovery codes.
+- **Production data discipline**: schema owned by **Flyway** migrations (never `ddl-auto=update`), `ddl-auto=validate` to catch drift, versioned keys, and soft-deletes for audit integrity.
+- **Testing maturity**: 60+ JUnit 5 / Mockito unit tests **plus Testcontainers integration tests** that boot real MySQL + Redis, all gated by CI on every push.
+- **Full-stack + DevOps delivery**: a typed React SPA, a multi-stage Docker build, GitHub Actions CI, and a **live deployment** across four managed services.
 
 ---
 
 ## ✨ Key Features
 
-- 🛡️ **Crypto-Agility** — swap the active cipher between `AES-256-GCM` and `ChaCha20-Poly1305` from a single config switch. No code changes, and legacy records keep decrypting under whatever algorithm they were written with.
-- 🔑 **Envelope Encryption** — data keys are wrapped under a Master Key (KEK) derived via **HKDF-SHA256** from a high-entropy secret in an environment variable. Raw key material never touches the database in plaintext.
-- 🔄 **Key Rotation & Migration** — rotate the active data key at the click of a button (`POST /api/admin/rotate-key`) and run a background re-encryption pass (`POST /api/admin/re-encrypt`) to migrate old records onto the new key/cipher.
-- 🔐 **JWT Auth + Hard Logout** — stateless HMAC-SHA256 tokens (`userId`, `role`, `jti`, `exp`); logout blacklists the token's `jti` in Redis for its remaining lifetime, and the filter rejects it on every request. "Logged out" actually means rejected.
-- 🔒 **TOTP Multi-Factor Auth** — optional per-user 2FA built **from scratch** to RFC 6238 (no library). Login becomes two-step, and enrolment issues **one-time recovery codes** (stored hashed) so a lost device can't lock you out. Works with Google Authenticator, Authy, 1Password.
-- 👮 **Role-Based Access Control** — method-level security (`@PreAuthorize("hasRole('ADMIN')")`) separates `USER` and `ADMIN`; admin routes return a clean `403` to ordinary users.
-- 📊 **Compliance Auditing** — paginated, filterable trails of logins, failed attempts, registrations, vault reads/writes/deletes, and key rotations — with proxy-aware IP capture and nullable user IDs for failed logins on unknown emails.
-- 🚫 **Brute-Force Protection** — Redis-backed rate limiting tracks failures separately by IP **and** email, locking out for 15 minutes after 5 failures.
-- 🧪 **Containerized Testing** — JUnit 5 + Mockito unit suites plus `Testcontainers` integration tests that spin up real, isolated MySQL 8 + Redis 7 during the verification build.
+- 🛡️ **Crypto-Agility**: swap the active cipher between `AES-256-GCM` and `ChaCha20-Poly1305` from a single config switch. No code changes, and legacy records keep decrypting under whatever algorithm they were written with.
+- 🔑 **Envelope Encryption**: data keys are wrapped under a Master Key (KEK) derived via **HKDF-SHA256** from a high-entropy secret in an environment variable. Raw key material never touches the database in plaintext.
+- 🔄 **Key Rotation & Migration**: rotate the active data key at the click of a button (`POST /api/admin/rotate-key`) and run a background re-encryption pass (`POST /api/admin/re-encrypt`) to migrate old records onto the new key/cipher.
+- 🔐 **JWT Auth + Hard Logout**: stateless HMAC-SHA256 tokens (`userId`, `role`, `jti`, `exp`); logout blacklists the token's `jti` in Redis for its remaining lifetime, and the filter rejects it on every request. "Logged out" actually means rejected.
+- 🔒 **TOTP Multi-Factor Auth**: optional per-user 2FA built **from scratch** to RFC 6238 (no library). Login becomes two-step, and enrolment issues **one-time recovery codes** (stored hashed) so a lost device can't lock you out. Works with Google Authenticator, Authy, 1Password.
+- 👮 **Role-Based Access Control**: method-level security (`@PreAuthorize("hasRole('ADMIN')")`) separates `USER` and `ADMIN`; admin routes return a clean `403` to ordinary users.
+- 📊 **Compliance Auditing**: paginated, filterable trails of logins, failed attempts, registrations, vault reads/writes/deletes, and key rotations, with proxy-aware IP capture and nullable user IDs for failed logins on unknown emails.
+- 🚫 **Brute-Force Protection**: Redis-backed rate limiting tracks failures separately by IP **and** email, locking out for 15 minutes after 5 failures.
+- 🧪 **Containerized Testing**: JUnit 5 + Mockito unit suites plus `Testcontainers` integration tests that spin up real, isolated MySQL 8 + Redis 7 during the verification build.
 
 ---
 
@@ -120,7 +120,7 @@ flowchart TD
   [ CRYPTOVAULT_MASTER_SECRET ] (Env Variable / would be a KMS/HSM in prod)
               │
               ▼ (HKDF-SHA256, salt + domain-separation label)
-      [ Master KEK ]  — derived in memory, never stored
+      [ Master KEK ], derived in memory, never stored
               │
               ├─────── Wrap / Unwrap (AES-256-GCM) ───────┐
               ▼                                            ▼
@@ -258,13 +258,13 @@ crypto-vault/
 ### Prerequisites
 - **Java 21** (Temurin recommended) · **Node.js 18+** · **Docker Desktop**
 
-### 1 — Start MySQL + Redis
+### 1: Start MySQL + Redis
 ```bash
 cd backend
 docker compose up -d            # MySQL 8 on :3306, Redis 7 on :6379
 ```
 
-### 2 — Start the backend API
+### 2: Start the backend API
 On boot, Flyway runs every migration and `KeyManager` seeds data-key version 1.
 ```bash
 ./mvnw spring-boot:run           # http://localhost:8081
@@ -276,20 +276,20 @@ curl http://localhost:8081/api/health
 ```
 > Dev defaults in `application.yml` let it boot with zero config. **Override the secrets before deploying anywhere real** (see [Configuration](#-configuration)).
 
-### 3 — Start the frontend
+### 3: Start the frontend
 ```bash
 cd ../frontend
 npm install
 npm run dev                      # http://localhost:5173
 ```
 
-### 4 — Try the full flow
+### 4: Try the full flow
 1. **Register** an account, then **log in**.
 2. Store a secret in the **Vault**, then view (decrypt) it.
-3. On the **Dashboard**, enable **2FA** — scan/enter the secret in an authenticator app, confirm, and **save the recovery codes**. Log out and back in; it now asks for a code.
+3. On the **Dashboard**, enable **2FA**: scan/enter the secret in an authenticator app, confirm, and **save the recovery codes**. Log out and back in; it now asks for a code.
 4. Log out → confirm the old token is rejected.
 
-**Promote yourself to admin** (to see the audit log & key rotation) — registration defaults to `USER`:
+**Promote yourself to admin** (to see the audit log & key rotation), registration defaults to `USER`:
 ```sql
 UPDATE users SET role_id = (SELECT id FROM roles WHERE name = 'ADMIN')
 WHERE email = 'you@example.com';
@@ -304,7 +304,7 @@ Everything is environment-driven. Defaults are for local dev only.
 
 | Setting | Env variable | Default | Notes |
 |---|---|---|---|
-| Master encryption secret | `CRYPTOVAULT_MASTER_SECRET` | `dev-master-secret-…` | Derives the KEK. **Permanent** — changing it after data exists makes stored keys unrecoverable. |
+| Master encryption secret | `CRYPTOVAULT_MASTER_SECRET` | `dev-master-secret-…` | Derives the KEK. **Permanent**, changing it after data exists makes stored keys unrecoverable. |
 | JWT signing secret | `CRYPTOVAULT_JWT_SECRET` | `dev-only-change-me-…` | HMAC-SHA256, must be ≥ 32 bytes. |
 | Active cipher | `cryptovault.crypto.active-algorithm` | `AES-256-GCM` | Crypto-agility switch; set to `CHACHA20-POLY1305` for new encryptions. |
 | Token lifetime | `cryptovault.jwt.expiration-minutes` | `60` | Single access token, no refresh tokens. |
@@ -354,25 +354,25 @@ cd backend && ./mvnw verify
 cd frontend && npm run build
 ```
 
-Every push and PR runs the **same `verify`** in GitHub Actions against real MySQL + Redis service containers, plus the frontend build — so green CI means it genuinely works end-to-end, not just "on my machine."
+Every push and PR runs the **same `verify`** in GitHub Actions against real MySQL + Redis service containers, plus the frontend build, so green CI means it genuinely works end-to-end, not just "on my machine."
 
 ---
 
 ## 🧭 Design Decisions & Security
 
-- **[`docs/adr/`](docs/adr/README.md)** — Architecture Decision Records explaining the *why* behind HKDF, crypto-agility, envelope encryption, JWT revocation, from-scratch TOTP, and the Flyway-owned schema.
-- **[`SECURITY.md`](SECURITY.md)** — the key hierarchy, a STRIDE-lite threat model, and an explicit list of simplifications vs. a production KMS/HSM.
+- **[`docs/adr/`](docs/adr/README.md)**: Architecture Decision Records explaining the *why* behind HKDF, crypto-agility, envelope encryption, JWT revocation, from-scratch TOTP, and the Flyway-owned schema.
+- **[`SECURITY.md`](SECURITY.md)**: the key hierarchy, a STRIDE-lite threat model, and an explicit list of simplifications vs. a production KMS/HSM.
 
 ---
 
 ## 🗺️ Roadmap
 
-**Done:** the full MVP (schema, JWT auth + hard logout, RBAC, rate limiting, the pluggable crypto engine, key rotation, vault store/retrieve, audit logging, React UI), **plus** TOTP MFA with backup codes and background re-encryption — all deployed live.
+**Done:** the full MVP (schema, JWT auth + hard logout, RBAC, rate limiting, the pluggable crypto engine, key rotation, vault store/retrieve, audit logging, React UI), **plus** TOTP MFA with backup codes and background re-encryption, all deployed live.
 
 **Next:**
 - **V2:** failed-login alerting · admin-driven account recovery
-- **V3:** post-quantum cryptography via Bouncy Castle — ML-KEM, ML-DSA, and hybrid `X25519 + ML-KEM`
+- **V3:** post-quantum cryptography via Bouncy Castle: ML-KEM, ML-DSA, and hybrid `X25519 + ML-KEM`
 
 ---
 
-<p align="center"><i>Built to demonstrate applied cryptography, security engineering, and full-stack delivery — end to end.</i></p>
+<p align="center"><i>Built to demonstrate applied cryptography, security engineering, and full-stack delivery, end to end.</i></p>

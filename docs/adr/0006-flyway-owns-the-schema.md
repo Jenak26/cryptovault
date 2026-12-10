@@ -16,11 +16,11 @@ startup it confirms the entities match the Flyway-built schema but **never modif
 - Schema changes are explicit, reviewed in PRs, and applied identically in every environment and in CI.
 - `validate` catches entity/schema drift at boot instead of at runtime.
 - Seed data (roles) and structural changes live in the same versioned history.
-- Slightly more friction: a new column means writing a migration **and** updating the entity — which
+- Slightly more friction: a new column means writing a migration **and** updating the entity, which
   is the point (intentional change, not accidental).
 
 ## Alternatives considered
-- **`ddl-auto=update`** — rejected: unreviewable, no data migrations/seeds, no rollback, drifts
+- **`ddl-auto=update`**: rejected: unreviewable, no data migrations/seeds, no rollback, drifts
   between environments.
-- **`ddl-auto=none` + manual SQL** — rejected: loses the boot-time validation that guards against
+- **`ddl-auto=none` + manual SQL**: rejected: loses the boot-time validation that guards against
   entity/schema drift.

@@ -6,7 +6,7 @@ WORKDIR /app
 COPY pom.xml ./
 RUN mvn -B -ntp dependency:go-offline
 
-# Build the jar (skip tests here — CI is the test gate).
+# Build the jar (skip tests here: CI is the test gate).
 COPY src ./src
 RUN mvn -B -ntp -DskipTests clean package
 

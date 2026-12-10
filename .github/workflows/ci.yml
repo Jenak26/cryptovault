@@ -7,7 +7,7 @@ on:
 
 jobs:
   backend:
-    name: Backend — build, unit + integration tests
+    name: Backend, build, unit + integration tests
     runs-on: ubuntu-latest
 
     services:
@@ -22,7 +22,7 @@ jobs:
         ports:
           - 3306:3306
         # Auth-aware health check: only reports healthy once the real server (with the root
-        # password applied) is accepting connections — avoids the init-phase race.
+        # password applied) is accepting connections: avoids the init-phase race.
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pdevpassword --silent"
           --health-interval=10s
@@ -57,7 +57,7 @@ jobs:
           ./mvnw -B -ntp clean verify
 
   frontend:
-    name: Frontend — lint + build
+    name: Frontend, lint + build
     runs-on: ubuntu-latest
 
     steps:
